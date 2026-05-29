@@ -1,0 +1,5 @@
+well_name,canonical_name,notes
+6406/3-G-1 H,,Converted from production to water injection after Aug 2021 — use production data up to 2021-08 only
+6706/12-C-1 HT2,6706/12-C-1 H,HT2 sidetrack LAS renamed to match production well name
+6706/12-E-1 HT2,6706/12-E-1 H,HT2 sidetrack LAS renamed to match production well name
+6706/12-E-1 HT3,6706/12-E-1 H,HT3 sidetrack LLM metadata renamed to match production well name

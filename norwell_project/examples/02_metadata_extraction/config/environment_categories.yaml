@@ -1,0 +1,57 @@
+# Keyword-based mapping for depositional_environment normalisation.
+#
+# Each entry has a canonical category and a list of keywords (case-insensitive).
+# The first category whose keywords match the raw value wins.
+# Wells that match no category keep their raw value unchanged.
+
+categories:
+
+  - label: Deltaic
+    keywords:
+      - delta
+      - deltaic
+      - distributary
+      - mouth bar
+
+  - label: Shallow marine
+    keywords:
+      - shallow marine
+      - coastal
+      - tidal
+      - wave-influenced
+      - sheetflooding
+      - shoreface
+      - barrier bar
+
+  - label: Deep marine
+    keywords:
+      - deep marine
+      - deeper marine
+      - gravitational
+      - turbidite
+      - submarine fan
+      - hemipelagic
+      - gravity flow
+
+  - label: Open marine
+    keywords:
+      - open marine
+      - shelf
+      - low-energy
+      - pelagic
+      - basinal
+
+  - label: Continental / Fluvial
+    keywords:
+      - fluvial
+      - continental
+      - lacustrine
+      - eolian
+      - aeolian
+      - braided
+      - alluvial
+
+  - label: Marine
+    keywords:
+      - marine
+      - glaciomarine

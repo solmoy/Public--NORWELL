@@ -1,0 +1,36 @@
+# Curve alias mapping: standardised column name → list of LAS mnemonics.
+#
+# parse_las_curves() uses this to find curves regardless of naming conventions.
+# The first matching mnemonic (in order) wins for each standard name.
+# Add new aliases as you encounter LAS files with different conventions.
+
+permeability_mD:
+  - PERM
+  - KLOGH
+  - KAIR
+  - K
+  - PERM_LOG
+  - KH
+  - KXH
+  - PERMH
+  - PERM_H
+  - K_H
+
+porosity_effective:
+  - PHIE
+  - EPHI
+
+porosity_total:
+  - PHIT
+  - TPHI
+
+water_saturation:
+  - SW
+  - SWE
+  - SWT
+
+pay_flag:
+  - PayFlag
+  - PAYFLAG
+  - NetPay
+  - NETPAY

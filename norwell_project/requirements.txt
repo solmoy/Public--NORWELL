@@ -1,0 +1,11 @@
+lasio
+matplotlib
+numpy
+openai
+pandas
+plotly
+pypdf
+pytest
+pyyaml
+streamlit
+

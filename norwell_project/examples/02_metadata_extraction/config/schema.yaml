@@ -1,0 +1,264 @@
+# Metadata schema for norwell master_metadata.csv
+# Each entry defines one column in the output file.
+#
+# Fields:
+#   name:        Column name in the output CSV
+#   description: What the value represents
+#   source:      Where the value comes from
+#   type:        Expected data type (str, float, int)
+#   required:    Whether the column must have a value
+
+columns:
+
+  # --- Well identity ---
+  - name: field
+    description: Field name (e.g. Maria)
+    source: LAS header (FLD)
+    type: str
+    required: true
+
+  - name: well_name
+    description: Wellbore name (e.g. 6406/3-G-1 H)
+    source: LAS header (WELL)
+    type: str
+    required: true
+
+  - name: npdid
+    description: SODIR unique wellbore identifier
+    source: sodir_development_wellbores.csv (wlbNpdidWellbore), joined on well_name
+    type: int
+    required: false
+
+  - name: operator
+    description: Drilling operator company name
+    source: sodir_development_wellbores.csv (wlbDrillingOperator)
+    type: str
+    required: false
+
+  - name: entry_date
+    description: Well entry (spud) date
+    source: sodir_development_wellbores.csv (wlbEntryPreDrillDate)
+    type: str
+    required: false
+
+  - name: completion_date
+    description: Well completion date
+    source: sodir_development_wellbores.csv (wlbCompletionDate)
+    type: str
+    required: false
+
+  - name: water_depth_m
+    description: Water depth at well location (m)
+    source: sodir_development_wellbores.csv (wlbWaterDepth)
+    type: float
+    required: false
+
+  # --- Well classification (from SODIR) ---
+  - name: purpose
+    description: Purpose of the well (e.g. PRODUCTION, APPRAISAL)
+    source: sodir_development_wellbores.csv (wlbPurpose), joined on well_name + npdid
+    type: str
+    required: false
+
+  - name: status
+    description: Current well status (e.g. Producing, P&A)
+    source: sodir_development_wellbores.csv (wlbStatus), joined on well_name + npdid
+    type: str
+    required: false
+
+  - name: content
+    description: Fluid type in the well (OIL, GAS, CONDENSATE)
+    source: sodir_development_wellbores.csv (wlbContent), joined on well_name + npdid
+    type: str
+    required: false
+
+  - name: orientation
+    description: Estimated wellbore orientation (vertical / deviated / horizontal) derived from MD vs TVD ratio
+    source: sodir_development_wellbores.csv (wlbTotalDepth, wlbFinalVerticalDepth)
+    type: str
+    required: false
+
+  - name: well_completion_type
+    description: Completion type (open hole vs cased)
+    source: Not available in SODIR files — fill manually
+    type: str
+    required: false
+
+  - name: recovery_strategy
+    description: Recovery method (e.g. water injection, natural depletion)
+    source: Not available in SODIR files — fill manually
+    type: str
+    required: false
+
+  # --- Depth and geometry (computed from LAS) ---
+  - name: well_md_m
+    description: Total measured depth of the well (m)
+    source: LAS header (STOP)
+    type: float
+    required: false
+
+  - name: depth_top_m
+    description: Shallowest depth with valid curve data (top of reservoir interval)
+    source: Computed from LAS curves after cleaning
+    type: float
+    required: false
+
+  - name: depth_base_m
+    description: Deepest depth with valid curve data (base of reservoir interval)
+    source: Computed from LAS curves after cleaning
+    type: float
+    required: false
+
+  - name: well_length_m
+    description: Span of the logged reservoir interval (depth_base - depth_top)
+    source: Computed from LAS curves
+    type: float
+    required: false
+
+  - name: effective_well_length_m
+    description: Length of interval with valid petrophysical data (rows × depth step)
+    source: Computed from LAS curves
+    type: float
+    required: false
+
+  - name: reservoir_depth_m
+    description: Top depth of the reservoir (same as depth_top_m)
+    source: Computed from LAS curves
+    type: float
+    required: false
+
+  # --- Petrophysical statistics (computed from LAS curves) ---
+  - name: perm_avg
+    description: Average permeability over the reservoir interval (mD)
+    source: Computed from LAS curve PERM
+    type: float
+    required: false
+
+  - name: perm_min
+    description: Minimum permeability (mD)
+    source: Computed from LAS curve PERM
+    type: float
+    required: false
+
+  - name: perm_max
+    description: Maximum permeability (mD)
+    source: Computed from LAS curve PERM
+    type: float
+    required: false
+
+  - name: poro_eff_avg
+    description: Average effective porosity (fraction)
+    source: Computed from LAS curve PHIE
+    type: float
+    required: false
+
+  - name: poro_eff_min
+    description: Minimum effective porosity (fraction)
+    source: Computed from LAS curve PHIE
+    type: float
+    required: false
+
+  - name: poro_eff_max
+    description: Maximum effective porosity (fraction)
+    source: Computed from LAS curve PHIE
+    type: float
+    required: false
+
+  - name: poro_total_avg
+    description: Average total porosity (fraction)
+    source: Computed from LAS curve PHIT
+    type: float
+    required: false
+
+  - name: poro_total_min
+    description: Minimum total porosity (fraction)
+    source: Computed from LAS curve PHIT
+    type: float
+    required: false
+
+  - name: poro_total_max
+    description: Maximum total porosity (fraction)
+    source: Computed from LAS curve PHIT
+    type: float
+    required: false
+
+  - name: water_sat_avg
+    description: Average water saturation (fraction)
+    source: Computed from LAS curve SW
+    type: float
+    required: false
+
+  - name: water_sat_min
+    description: Minimum water saturation (fraction)
+    source: Computed from LAS curve SW
+    type: float
+    required: false
+
+  - name: water_sat_max
+    description: Maximum water saturation (fraction)
+    source: Computed from LAS curve SW
+    type: float
+    required: false
+
+  # --- Reservoir characterisation ---
+  - name: reservoir_formation
+    description: Name of the reservoir formation (e.g. GARN FM)
+    source: sodir_stratigraphy_wellbore.csv (lsuName), matched on well_name and reservoir depth interval
+    type: str
+    required: false
+
+  - name: reservoir_lithology
+    description: Reservoir rock type (e.g. massive sandstone), extracted from formation description
+    source: sodir_stratigraphy_overview.csv (lsuDescription), joined on reservoir_formation name
+    type: str
+    required: false
+
+  - name: depositional_environment
+    description: Depositional environment of the reservoir formation (e.g. braided delta lobes), extracted from formation description
+    source: sodir_stratigraphy_overview.csv (lsuDescription), joined on reservoir_formation name
+    type: str
+    required: false
+
+  # --- Production history ---
+  - name: production_start
+    description: First month with oil production > 0 (YYYY-MM)
+    source: Computed from monthly production CSV
+    type: str
+    required: false
+
+  - name: production_end
+    description: Last month with oil production > 0 (YYYY-MM), or "ongoing" if still producing at end of dataset
+    source: Computed from monthly production CSV
+    type: str
+    required: false
+
+  - name: cumulative_oil_sm3
+    description: Total cumulative oil production (Sm3)
+    source: Computed from monthly production CSV
+    type: int
+    required: false
+
+  - name: cumulative_gas_sm3
+    description: Total cumulative gas production (Sm3)
+    source: Computed from monthly production CSV
+    type: int
+    required: false
+
+  # --- Provenance ---
+  - name: source_las
+    description: Name of the LAS file used for curve data and well header info
+    source: LAS filename
+    type: str
+    required: true
+
+  - name: source_sodir_wellbores
+    description: SODIR wellbores CSV used for purpose, status, npdid, content. Empty if no match found.
+    source: sodir_development_wellbores.csv
+    type: str
+    required: false
+
+  - name: source_sodir_stratigraphy
+    description: SODIR stratigraphy CSVs used for reservoir_formation and reservoir_lithology. Empty if no match found.
+    source: sodir_stratigraphy_wellbore.csv + sodir_stratigraphy_overview.csv
+    type: str
+    required: false

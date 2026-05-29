@@ -1,0 +1,37 @@
+# Keyword-based mapping for reservoir_lithology normalisation.
+#
+# Each entry has a canonical category and a list of keywords (case-insensitive).
+# The first category whose keywords match the raw value wins.
+# Wells that match no category keep their raw value unchanged.
+
+categories:
+
+  - label: Sandstone
+    keywords:
+      - sandstone
+      - sands
+      - sand unit
+      - sand-bodies
+
+  - label: Carbonate
+    keywords:
+      - carbonate
+      - limestone
+      - chalk
+      - calcareous
+      - dolomite
+      - marl
+
+  - label: Mudstone / Shale
+    keywords:
+      - mudstone
+      - claystone
+      - shale
+      - marlstone
+
+  - label: Mixed clastic
+    keywords:
+      - siltstone
+      - interbedded
+      - clastic
+      - conglomerate

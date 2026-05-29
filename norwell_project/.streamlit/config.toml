@@ -1,0 +1,13 @@
+[theme]
+base            = "dark"
+
+# Background layers
+backgroundColor        = "#0d1b2a"   # deep navy
+secondaryBackgroundColor = "#1a2d45" # slightly lighter navy for sidebars / cards
+
+# Text
+textColor       = "#e8edf2"          # off-white, easy on eyes
+font            = "sans serif"
+
+# Accent — amber
+primaryColor    = "#f5a623"          # warm amber for buttons, sliders, active states

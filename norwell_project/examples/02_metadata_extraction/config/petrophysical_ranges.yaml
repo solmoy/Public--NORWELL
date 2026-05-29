@@ -1,0 +1,77 @@
+# Physical bounds for petrophysical curves used in outlier filtering.
+#
+# Structure:
+#   lithology_type:
+#     curve_name:    (matches column names in las_curves.py output)
+#       min: <lower bound — values below this are flagged as outliers>
+#       max: <upper bound — values above this are flagged as outliers>
+#       unit: <unit for documentation only>
+#       note: <optional explanation>
+#
+# The special key "default" applies when the well's lithology is unknown.
+# More specific lithology types (e.g. "sandstone") override "default" if matched.
+#
+# Depth-dependent ranges are not yet implemented.
+# These bounds are based on typical NCS reservoir conditions (~2000-4000 m depth).
+
+default:
+  permeability_mD:
+    min: 0.001       # sub-millidarcy tight rock
+    max: 10000       # extremely high — likely fracture or data error above this
+    unit: mD
+    note: Log-scale expected. Values <= 0 are physically impossible.
+  porosity_effective:
+    min: 0.0
+    max: 0.40        # >40% is unrealistic in compacted reservoir rock
+    unit: fraction
+  porosity_total:
+    min: 0.0
+    max: 0.45        # slightly higher ceiling than effective porosity
+    unit: fraction
+  water_saturation:
+    min: 0.0
+    max: 1.0
+    unit: fraction
+
+sandstone:
+  permeability_mD:
+    min: 0.001
+    max: 5000        # tight to high-perm sand; above 5000 mD usually suspect
+    unit: mD
+    note: >
+      Garn Formation (Maria field) is a massive sandstone with moderate-to-high
+      permeability. Typical range 10-2000 mD. Values > 5000 mD or <= 0 removed.
+  porosity_effective:
+    min: 0.02        # below 2% effective porosity is negligible reservoir quality
+    max: 0.38
+    unit: fraction
+    note: >
+      Typical Garn Formation PHIE: 0.10-0.30.
+      Values below 0.02 can indicate cemented intervals — kept if porosity_total valid.
+  porosity_total:
+    min: 0.02
+    max: 0.42
+    unit: fraction
+  water_saturation:
+    min: 0.0
+    max: 1.0
+    unit: fraction
+    note: SW > 1 or SW < 0 are instrument/computation artifacts.
+
+shale:
+  permeability_mD:
+    min: 0.0001
+    max: 1.0
+    unit: mD
+  porosity_effective:
+    min: 0.0
+    max: 0.20
+    unit: fraction
+  porosity_total:
+    min: 0.0
+    max: 0.40
+    unit: fraction
+  water_saturation:
+    min: 0.0
+    max: 1.0
+    unit: fraction

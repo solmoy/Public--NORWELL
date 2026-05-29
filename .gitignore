@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache/bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python packaging metadata
+*.egg-info/
+
+# Pipeline-generated outputs
+norwell_data/processed/**/*.csv
+norwell_data/processed/*.csv
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Local editor settings
+.vscode/
+norwell_data/processed/master_production_monthly_extended.csv
+documentation/
+technical_overview.md
+extend_cumulative_production.py
+norwell_env/
