@@ -9,8 +9,8 @@ NORWELL is a well forecasting and analytics system for the Norwegian Continental
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-org/NORWELL.git
-cd NORWELL
+git clone https://github.com/solmoy/Public--NORWELL.git
+cd Public--NORWELL
 ```
 
 ### 2. Install dependencies
